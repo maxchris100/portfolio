@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { publicProcedure, router } from '../index.js';
 import { prisma } from '../../prisma/index.js';
 // import moment from 'moment';
-
 export const productRouter = router({
     getAll: publicProcedure.query(async () => {
         const data = await prisma.product.findMany();
@@ -17,23 +16,21 @@ export const productRouter = router({
     //     .query(async ({ input }) => {
     //         return await prisma.product.findUnique({ where: { id: input } });
     //     }),
-
     getById: publicProcedure
         .input(z.string()) // id
         .query(async ({ input }) => {
-            const res = await fetch(`http://188.166.232.110:8081/api/post-comments/update`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer YOUR_TOKEN`,
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!res.ok) throw new Error('Failed to fetch from external API');
-            const data = await res.json();
-
-            return data;
-        }),
+        const res = await fetch(`http://188.166.232.110:8081/api/post-comments/update`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer YOUR_TOKEN`,
+                'Content-Type': 'application/json',
+            },
+        });
+        if (!res.ok)
+            throw new Error('Failed to fetch from external API');
+        const data = await res.json();
+        return data;
+    }),
     // POST: buat produk
     // create: publicProcedure
     //     .input(z.object({
@@ -49,7 +46,6 @@ export const productRouter = router({
     //     .mutation(async ({ input }) => {
     //         return await prisma.product.create({ data: input });
     //     }),
-
     // PUT: update produk
     // update: publicProcedure
     //     .input(z.object({
@@ -70,7 +66,6 @@ export const productRouter = router({
     //             data,
     //         });
     //     }),
-
     // DELETE: hapus produk
     // delete: publicProcedure
     //     .input(z.object({ id: z.string() }))
