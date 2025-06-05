@@ -1,0 +1,31 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "client/dist/index.html",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "client/dist/**/*",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "/dist/index.js",
+            "use": "@vercel/node"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/(.*)",
+            "dest": "/dist/index.js"
+        },
+        {
+            "src": "/assets/(.*)",
+            "dest": "/client/dist/assets/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/client/dist/index.html"
+        }
+    ]
+}
