@@ -1,5 +1,5 @@
 
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+import { FaFacebookF, FaWhatsapp, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 
 const Footer = () => {
     return (
@@ -10,7 +10,7 @@ const Footer = () => {
                 <div>
                     <h3 className="text-lg font-semibold mb-3"></h3>
                     <div className="flex space-x-4 text-gray-300">
-                        <a href="https://www.linkedin.com/in/christian-maximillian-20ba05207/" target="_blank" className="hover:text-white"><FaInstagram /></a>
+                        <a href="https://wa.me/6287774273627" target="_blank" className="hover:text-white"><FaWhatsapp /></a>
                         <a href="https://www.linkedin.com/in/christian-maximillian-20ba05207/" target="_blank" className="hover:text-white"><FaLinkedinIn /></a>
                     </div>
                 </div>
