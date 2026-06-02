@@ -49,7 +49,7 @@ export default function PortfolioPage() {
       client: "RTRW",
       tech: "React, Node.js, Flutter, PostgreSQL",
       desc: "A comprehensive residential management system enabling billing, community posting, and official document requests for over 100+ communities.",
-      image: "/images/rtrw.png",
+      image: "/images/rtrw1.png",
       details: ["Real-time notifications", "Automated billing system", "High-performance mobile UX"]
     },
     {
