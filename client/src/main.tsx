@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound.tsx";
 import './index.css';
 import CVPage from "./pages/CVPage.tsx";
 import PortfolioPage from "./pages/PortfolioPage.tsx";
+import CreativeWebPage from "./pages/CreativeWebPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
       { path: "", element: <HomePage /> },
       { path: "cv", element: <CVPage /> },
       { path: "portfolio", element: <PortfolioPage /> },
+      { path: "creative-web", element: <CreativeWebPage /> },
       {
         path: "*", element: <NotFound />
       }

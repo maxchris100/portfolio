@@ -1,14 +1,86 @@
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities; */
-
 @import "tailwindcss";
+
+@layer utilities {
+  .font-p5-heading {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .font-p5-marker {
+    font-family: 'Permanent Marker', cursive;
+  }
+  .font-p5-glitch {
+    font-family: 'Rubik Glitch', system-ui;
+  }
+  .font-p5-body {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Persona 5 Halftone dot pattern background */
+.bg-p5-dots {
+  background-image: radial-gradient(rgba(255, 0, 51, 0.25) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.bg-p5-dots-dark {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.4) 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+
+/* Persona 5 Slash lines clip path */
+.clip-p5-slash {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+}
+
+.clip-p5-badge {
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+.clip-p5-card {
+  clip-path: polygon(0 0, 100% 0, 96% 92%, 100% 100%, 0 100%);
+}
+
+.clip-p5-star {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Custom P5 shadow stroke styling */
+.text-stroke-p5 {
+  -webkit-text-stroke: 1.5px #000000;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #ffffff;
+}
+
+.p5-shadow-red {
+  box-shadow: 8px 8px 0px #ff0033, 16px 16px 0px #000000;
+}
+
+.p5-shadow-black {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.p5-shadow-yellow {
+  box-shadow: 8px 8px 0px #ffe600, 14px 14px 0px #000000;
+}
+
+@keyframes p5-jitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+  50% { transform: translate(1px, -1px) rotate(0.5deg); }
+  75% { transform: translate(-1px, -1px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-p5-jitter {
+  animation: p5-jitter 0.3s infinite ease-in-out;
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #0b0b0d;
+  color: #ffffff;
+  overflow-x: hidden;
 }

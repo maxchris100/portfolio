@@ -29,6 +29,15 @@ export default function PortfolioPage() {
 
   const projects = [
     {
+      name: "Phantom Game Studio (Persona 5 Web Experience)",
+      client: "Creative Web Lab / Game Dev",
+      tech: "React 19, Persona 5 UI System, Web Audio API, Framer Motion",
+      desc: "An interactive Persona 5 themed website for a game development studio featuring high-energy crimson aesthetic, dynamic stats inspector, synth audio SFX, and Phantom calling card system.",
+      image: "/p5_hero.jpg",
+      link: "/creative-web",
+      details: ["Persona 5 comic-style visual aesthetics", "Web Audio synth blips & soundboard", "Interactive Palace game showcase"]
+    },
+    {
       name: "Friendsure Insurance Platform",
       client: "Friendsure",
       tech: "React, Next.js, Prisma, Flutter, NestJS",
