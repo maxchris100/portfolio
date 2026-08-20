@@ -20,7 +20,7 @@
             "dest": "/dist/index.js"
         },
         {
-            "src": "/(.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|pdf|js|css|map|json|woff2?|ttf|eot|otf|txt))",
+            "src": "/(.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|pdf|mp3|wav|ogg|m4a|js|css|map|json|woff2?|ttf|eot|otf|txt))",
             "dest": "/client/dist/$1"
         },
         {

@@ -158,7 +158,8 @@ export default function CreativeWebPage() {
   useEffect(() => {
     const audio = new Audio("/creative-web-background.mp3");
     audio.loop = true;
-    audio.volume = 0.2;
+    audio.volume = 0.5;
+    audio.preload = "auto";
     bgmAudioRef.current = audio;
 
     let userWantsBgm = true;
@@ -167,10 +168,10 @@ export default function CreativeWebPage() {
       if (!userWantsBgm || document.hidden) return;
       audio.play().then(() => {
         setBgmPlaying(true);
-      }).catch(() => {});
+      }).catch(() => { });
     };
 
-    // Auto-play on mount or first user interaction
+    // Auto-play on mount or first user interaction (click, keydown, pointerdown, touchstart)
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
@@ -184,9 +185,13 @@ export default function CreativeWebPage() {
               startPlaying();
             }
             window.removeEventListener("click", handleFirstInteraction);
+            window.removeEventListener("pointerdown", handleFirstInteraction);
+            window.removeEventListener("touchstart", handleFirstInteraction);
             window.removeEventListener("keydown", handleFirstInteraction);
           };
           window.addEventListener("click", handleFirstInteraction);
+          window.addEventListener("pointerdown", handleFirstInteraction);
+          window.addEventListener("touchstart", handleFirstInteraction);
           window.addEventListener("keydown", handleFirstInteraction);
         });
     }
@@ -197,7 +202,7 @@ export default function CreativeWebPage() {
         audio.pause();
       } else {
         if (bgmAudioRef.current && userWantsBgm) {
-          audio.play().catch(() => {});
+          audio.play().catch(() => { });
         }
       }
     };
@@ -355,8 +360,8 @@ export default function CreativeWebPage() {
             onClick={toggleBgm}
             onMouseEnter={() => playClickSfx("hover")}
             className={`flex items-center gap-2 font-p5-heading text-xs px-4 py-1.5 -skew-x-6 border-2 transition-all shadow-[3px_3px_0px_#000] ${bgmPlaying
-                ? "bg-[#ff0033] text-white border-black animate-pulse"
-                : "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-[#ffe600] hover:text-white"
+              ? "bg-[#ff0033] text-white border-black animate-pulse"
+              : "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-[#ffe600] hover:text-white"
               }`}
           >
             <span className="skew-x-6 flex items-center gap-2">
@@ -513,8 +518,8 @@ export default function CreativeWebPage() {
                     onClick={() => handleNavClick(menu.id)}
                     onMouseEnter={() => playClickSfx("hover")}
                     className={`font-p5-heading text-lg sm:text-xl px-5 py-2 -skew-x-12 transition-all flex items-center gap-2 transform active:scale-95 ${isActive
-                        ? "bg-[#ff0033] text-white shadow-[5px_5px_0px_#ffe600] translate-x-1 -translate-y-1 font-bold"
-                        : "bg-zinc-900 text-zinc-300 hover:bg-white hover:text-black hover:shadow-[5px_5px_0px_#ff0033]"
+                      ? "bg-[#ff0033] text-white shadow-[5px_5px_0px_#ffe600] translate-x-1 -translate-y-1 font-bold"
+                      : "bg-zinc-900 text-zinc-300 hover:bg-white hover:text-black hover:shadow-[5px_5px_0px_#ff0033]"
                       }`}
                   >
                     <span className="skew-x-12 flex items-center gap-2">
@@ -571,8 +576,8 @@ export default function CreativeWebPage() {
                       }}
                       onMouseEnter={() => playClickSfx("hover")}
                       className={`cursor-pointer group relative bg-[#141418] border-4 transition-all transform hover:-translate-y-2 ${isSelected
-                          ? "border-[#ff0033] shadow-[10px_10px_0px_#ffe600]"
-                          : "border-zinc-800 hover:border-white shadow-[6px_6px_0px_#000]"
+                        ? "border-[#ff0033] shadow-[10px_10px_0px_#ffe600]"
+                        : "border-zinc-800 hover:border-white shadow-[6px_6px_0px_#000]"
                         }`}
                     >
                       {/* Top Category Badge */}
