@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaCopy, FaCheck, FaRegCommentDots } from "react-icons/fa";
 
 type Category = "all" | "new" | "existing";
@@ -33,6 +33,8 @@ export default function FollowupPage() {
   const [language, setLanguage] = useState<"id" | "en">("id");
   const [category, setCategory] = useState<Category>("all");
   const [toast, setToast] = useState("");
+  const holdTimer = useRef<number | undefined>(undefined);
+  const holdStart = useRef<{ x: number; y: number } | null>(null);
   const shown = category === "all" ? templates : templates.filter((item) => item.group === category);
 
   async function copy(text: string) {
@@ -62,11 +64,11 @@ export default function FollowupPage() {
         <button className={language === "id" ? "active" : ""} onClick={() => setLanguage("id")}>ID</button><button className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button>
       </div></header>
       <section className="fu-hero"><div className="fu-eyebrow">CONVERSATION STARTERS · FOLLOW-UP</div><h1>{language === "id" ? <>Mulai obrolan.<br/><em>Buka peluang.</em></> : <>Start a conversation.<br/><em>Open opportunity.</em></>}</h1><p>{language === "id" ? "Template pesan yang natural untuk membangun koneksi dan menjaga percakapan tetap berjalan." : "Natural message templates to build connections and keep meaningful conversations going."}</p><div className="fu-hero-mark"><FaRegCommentDots/><span>LET’S<br/>TALK</span></div></section>
-      <section className="fu-content"><div className="fu-heading"><div><span className="fu-kicker">{language === "id" ? "PILIH MOMENNYA" : "FIND YOUR MOMENT"}</span><h2>{language === "id" ? "Pesan yang terasa personal" : "Messages that feel personal"}</h2><p>{language === "id" ? "Sesuaikan bagian [dalam kurung] dengan konteks calon klien." : "Personalize the [bracketed] parts to fit your prospect."}</p></div></div>
+      <section className="fu-content"><div className="fu-tip">✦ &nbsp;{language === "id" ? "Tips: sebutkan detail yang spesifik agar pesan terasa tulus, bukan seperti pesan massal. Sesuaikan sapaan dan gaya bicara dengan kedekatan kalian." : "Tip: mention something specific so your message feels thoughtful, not mass-produced. Match your greeting and tone to how well you know each other."}</div><div className="fu-heading"><div><span className="fu-kicker">{language === "id" ? "PILIH MOMENNYA" : "FIND YOUR MOMENT"}</span><h2>{language === "id" ? "Pesan yang terasa personal" : "Messages that feel personal"}</h2><p>{language === "id" ? "Sesuaikan bagian [dalam kurung] dengan konteks calon klien." : "Personalize the [bracketed] parts to fit your prospect."}</p></div></div>
         <div className="fu-filters" role="group" aria-label={language === "id" ? "Kategori klien" : "Client category"}>
           {([["all", language === "id" ? "Semua template" : "All templates"], ["new", language === "id" ? "Klien baru" : "New prospects"], ["existing", language === "id" ? "Klien lama" : "Existing clients"]] as [Category, string][]).map(([key, label]) => <button key={key} className={category === key ? "selected" : ""} onClick={() => setCategory(key)}>{label}</button>)}
         </div>
-        <div className="fu-grid">{shown.map((item) => <article className="fu-card" key={item.id}><div className="fu-card-meta"><span className={`fu-badge ${item.group}`}>{item.group === "new" ? (language === "id" ? "KLIEN BARU" : "NEW PROSPECT") : (language === "id" ? "KLIEN LAMA" : "EXISTING CLIENT")}</span><span>{item.intent}</span></div><h3>{item.title}</h3><p className="fu-message">{language === "id" ? item.idText : item.enText}</p><button className="fu-copy" onClick={() => copy(language === "id" ? item.idText : item.enText)}><FaCopy/> {language === "id" ? "Salin template" : "Copy template"}</button></article>)}</div>
+        <div className="fu-grid">{shown.map((item) => { const message = language === "id" ? item.idText : item.enText; return <article className="fu-card" key={item.id} onPointerDown={(event) => { holdStart.current = { x: event.clientX, y: event.clientY }; holdTimer.current = window.setTimeout(() => { holdTimer.current = undefined; holdStart.current = null; void copy(message); }, 500); }} onPointerMove={(event) => { if (holdStart.current && Math.hypot(event.clientX - holdStart.current.x, event.clientY - holdStart.current.y) > 10) { window.clearTimeout(holdTimer.current); holdTimer.current = undefined; holdStart.current = null; } }} onPointerUp={() => { window.clearTimeout(holdTimer.current); holdTimer.current = undefined; holdStart.current = null; }} onPointerCancel={() => { window.clearTimeout(holdTimer.current); holdTimer.current = undefined; holdStart.current = null; }} onContextMenu={(event) => event.preventDefault()}><div className="fu-card-meta"><span className={`fu-badge ${item.group}`}>{item.group === "new" ? (language === "id" ? "KLIEN BARU" : "NEW PROSPECT") : (language === "id" ? "KLIEN LAMA" : "EXISTING CLIENT")}</span><span>{item.intent}</span></div><h3>{item.title}</h3><p className="fu-message">{message}</p><button className="fu-copy" onClick={() => copy(message)}><FaCopy/> {language === "id" ? "Salin" : "Copy"}</button></article>; })}</div>
         <section className="fu-advice">
           <span className="fu-kicker">{language === "id" ? "BIAR KESANMU LEBIH BERARTI" : "MAKE A MEMORABLE IMPRESSION"}</span>
           <h2>{language === "id" ? "Cara bikin obrolan terasa menarik" : "How to make conversations more engaging"}</h2>
@@ -79,7 +81,6 @@ export default function FollowupPage() {
               [language === "id" ? "Klien" : "Clients", language === "id" ? "Tunjukkan kamu paham kebutuhan mereka: sebut satu detail yang relevan, tanyakan prioritasnya, lalu tawarkan langkah kecil yang jelas." : "Show you understand their needs: mention one relevant detail, ask about their priorities, then offer a clear, small next step."],
             ].map(([title, description]) => <article className="fu-advice-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}
           </div>
-          <div className="fu-tip">✦ &nbsp;{language === "id" ? "Tips: sebutkan detail yang spesifik agar pesan terasa tulus, bukan seperti pesan massal. Sesuaikan sapaan dan gaya bicara dengan kedekatan kalian." : "Tip: mention something specific so your message feels thoughtful, not mass-produced. Match your greeting and tone to how well you know each other."}</div>
         </section>
       </section>
     </div>
