@@ -46,9 +46,6 @@ export default function App() {
               <NavLink to="/portfolio" className={({ isActive }: { isActive: boolean }) => `text-sm font-medium hover:text-blue-400 transition-colors ${isActive ? "text-blue-400" : "text-slate-300"}`}>
                 Portfolio
               </NavLink>
-              <NavLink to="/followup" className={({ isActive }: { isActive: boolean }) => `text-sm font-medium hover:text-blue-400 transition-colors ${isActive ? "text-blue-400" : "text-slate-300"}`}>
-                Follow-up
-              </NavLink>
               <NavLink to="/creative-web" className={({ isActive }: { isActive: boolean }) => `text-sm font-medium px-3 py-1 rounded-full bg-red-600/20 text-red-400 border border-red-500/40 hover:bg-red-600 hover:text-white transition-all flex items-center gap-1 font-bold ${isActive ? "bg-red-600 text-white" : ""}`}>
                 🎮 Personal X Studio
               </NavLink>
@@ -87,7 +84,6 @@ export default function App() {
             <div className="flex flex-col space-y-6 text-center">
               <NavLink to="/" className="text-2xl font-bold text-white py-2 border-b border-slate-800">Home</NavLink>
               <NavLink to="/portfolio" className="text-2xl font-bold text-white py-2 border-b border-slate-800">Portfolio</NavLink>
-              <NavLink to="/followup" className="text-2xl font-bold text-white py-2 border-b border-slate-800">Follow-up</NavLink>
               <NavLink to="/creative-web" className="text-2xl font-bold text-red-400 py-2 border-b border-slate-800">🎮 CREATIVE MAX Studio</NavLink>
               <NavLink to="/cv" className="text-2xl font-bold text-white py-2 border-b border-slate-800">CV</NavLink>
               <div className="flex justify-center space-x-8 mt-8">

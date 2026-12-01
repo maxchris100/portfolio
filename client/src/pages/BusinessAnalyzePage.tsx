@@ -39,7 +39,7 @@ export default function BusinessAnalyzePage() {
 
   return <div className="ba-page">
     <div className="ba-shell">
-      <header className="ba-brand"><a href="/" className="ba-logo"><span>W</span> Winnersquad</a><span className="ba-session">Business Idea Check</span></header>
+      <header className="ba-brand"><a href="/" className="ba-logo"><span>V</span> ValueSpace</a><span className="ba-session">Business Idea Check</span></header>
       <section className="ba-hero"><div><div className="ba-eyebrow">BUSINESS IDEA CHECK</div><h1>Uji ide. <em>Kenali risikonya.</em></h1><p>Susun konteks bisnismu jadi prompt riset yang membantu melihat pasar, angka, tantangan, dan langkah validasi dengan lebih objektif.</p></div><div className="ba-ticket"><FaLightbulb/><span>IDE<br/>PASS</span></div></section>
       <section className="ba-card">
         <div className="ba-progress" aria-label={`Langkah ${step + 1} dari ${steps.length}`}>{steps.map((_, i) => <span key={i} className={i <= step ? "active" : ""}/>)}</div>
@@ -53,7 +53,7 @@ export default function BusinessAnalyzePage() {
         {step < 5 && <><div className="ba-divider"/><div className="ba-actions">{step > 0 ? <button type="button" className="ba-button secondary" onClick={() => setStep(step - 1)}><FaArrowLeft/> Kembali</button> : <span className="ba-privacy">Isian disimpan di perangkatmu selama sesi ini.</span>}<button type="button" className="ba-button primary" onClick={() => setStep(step + 1)}>Lanjut <FaArrowRight/></button></div></>}
         {step === 5 && <div className="ba-actions ba-end"><button type="button" className="ba-button secondary" onClick={() => setStep(4)}><FaArrowLeft/> Kembali</button><button type="button" className="ba-button primary" onClick={() => { setStep(0); setForm(initial); }}>Mulai lagi</button></div>}
       </section>
-      <footer className="ba-footer">Winnersquad · Business Idea Check</footer>
+      <footer className="ba-footer">ValueSpace · Business Idea Check</footer>
     </div>
   </div>;
 }
