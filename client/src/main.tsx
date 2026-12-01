@@ -10,6 +10,7 @@ import CVPage from "./pages/CVPage.tsx";
 import PortfolioPage from "./pages/PortfolioPage.tsx";
 import CreativeWebPage from "./pages/CreativeWebPage.tsx";
 import CyberTapPrivacyPolicy from "./pages/CyberTapPrivacyPolicy.tsx";
+import BusinessAnalyzePage from "./pages/BusinessAnalyzePage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
       { path: "portfolio", element: <PortfolioPage /> },
       { path: "creative-web", element: <CreativeWebPage /> },
       { path: "cybertap-privacy-policy", element: <CyberTapPrivacyPolicy /> },
+      { path: "business-analyze", element: <BusinessAnalyzePage /> },
       {
         path: "*", element: <NotFound />
       }

@@ -84,3 +84,31 @@ body {
   color: #ffffff;
   overflow-x: hidden;
 }
+
+/* Business analyzer */
+.ba-page { min-height: 100vh; background: #f5f4f7; color: #29233f; padding: 30px 20px 56px; font-family: 'Outfit', sans-serif; }
+.ba-shell { width: min(100%, 820px); margin: 0 auto; }
+.ba-brand { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 22px; }
+.ba-logo { display: inline-flex; align-items: center; gap: 11px; color: #29233f; text-decoration: none; font-size: 22px; font-weight: 800; letter-spacing: -.6px; }
+.ba-logo span { display: grid; place-items: center; width: 42px; height: 42px; background: #292044; color: #d8ff83; border-radius: 12px; font-family: Georgia, serif; font-size: 26px; font-style: italic; }
+.ba-session { color: #777481; font-size: 14px; }
+.ba-hero { display: flex; justify-content: space-between; align-items: center; gap: 18px; overflow: hidden; position: relative; min-height: 208px; padding: 30px 34px; border-radius: 26px; background: #292044; color: #fff; }
+.ba-eyebrow { color: #d8ff83; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+.ba-hero h1 { margin: 8px 0 7px; font: 500 clamp(36px, 6vw, 58px)/1 Georgia, serif; letter-spacing: -2.5px; }
+.ba-hero h1 em { color: #d8ff83; }
+.ba-hero p { max-width: 550px; margin: 0; color: #d8d4e4; font-size: 16px; line-height: 1.55; }
+.ba-ticket { display: grid; place-items: center; flex: 0 0 115px; height: 105px; transform: rotate(8deg); border: 2px solid #bfa9df; border-radius: 16px; background: #d8ff83; color: #292044; box-shadow: 0 9px 0 #8c72ac; font-family: Georgia, serif; font-weight: 800; }
+.ba-ticket svg { font-size: 23px; }.ba-ticket span { font-size: 18px; line-height: .92; }
+.ba-card { margin-top: 18px; padding: 30px 34px 26px; border: 1px solid #dedce3; border-radius: 28px; background: #fff; box-shadow: 0 1px 2px #29204408; }
+.ba-progress { display: flex; gap: 8px; }.ba-progress span { flex: 1; height: 6px; border-radius: 9px; background: #eceaf0; }.ba-progress span.active { background: #704bb0; }
+.ba-step-meta { display: flex; justify-content: space-between; margin-top: 20px; color: #6e4daa; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }.ba-step-meta span:last-child { color: #777481; letter-spacing: 1px; text-transform: none; }
+.ba-card h2 { margin: 23px 0 8px; font: 500 clamp(32px, 5vw, 46px)/1.08 Georgia, serif; letter-spacing: -1.8px; color: #282239; }
+.ba-lead { margin: 0 0 27px; color: #73717d; font-size: 18px; line-height: 1.55; }
+.ba-fields { display: grid; gap: 19px; }.ba-field { display: grid; gap: 8px; color: #302b40; font-size: 15px; font-weight: 700; }
+.ba-field input, .ba-field select, .ba-field textarea { width: 100%; min-height: 58px; padding: 14px 16px; border: 1.5px solid #c9c6d0; border-radius: 14px; outline: none; background: #fff; color: #302b40; font: 400 16px 'Outfit', sans-serif; }
+.ba-field input::placeholder, .ba-field textarea::placeholder { color: #aaa8af; }.ba-field input:focus, .ba-field select:focus, .ba-field textarea:focus { border-color: #7854b5; box-shadow: 0 0 0 3px #7854b522; }
+.ba-chip-list { display: flex; flex-wrap: wrap; gap: 10px; }.ba-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 53px; padding: 10px 15px; border: 1.5px solid #dedce3; border-radius: 15px; background: #fff; color: #302b40; font: 400 15px 'Outfit', sans-serif; cursor: pointer; transition: .15s ease; }.ba-chip.selected { border-color: #704bb0; background: #f4f0fa; }.ba-check { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid #aaa7b0; border-radius: 6px; color: #fff; }.ba-chip.selected .ba-check { border-color: #704bb0; background: #704bb0; }
+.ba-callout { margin-top: 25px; padding: 16px 18px; border-left: 4px solid #d8ff83; border-radius: 6px 12px 12px 6px; background: #f7f6f9; color: #666271; line-height: 1.5; }.ba-divider { height: 1px; margin: 25px 0 20px; background: #e2e0e5; }
+.ba-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.ba-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 23px; border: 1.5px solid #dedce3; border-radius: 15px; text-decoration: none; font: 700 16px 'Outfit', sans-serif; cursor: pointer; transition: transform .15s ease, background .15s ease; }.ba-button:hover { transform: translateY(-1px); }.ba-button.primary { border-color: #292044; background: #292044; color: #fff; }.ba-button.secondary { background: #fff; color: #704bb0; }.ba-privacy { color: #777481; font-size: 14px; }.ba-prompt { min-height: 320px!important; resize: vertical; line-height: 1.6!important; font-size: 14px!important; font-weight: 400!important; }.ba-result-actions { justify-content: flex-start; margin-top: 17px; }.ba-result-note > span { color: #6e4daa; font-size: 12px; font-weight: 800; letter-spacing: 2px; }.ba-result-note h3 { margin: 10px 0; font-size: 23px; }.ba-result-note p { color: #686574; font-size: 16px; line-height: 1.6; }.ba-result-note small { color: #888591; line-height: 1.5; }.ba-end { justify-content: space-between; }
+.ba-footer { padding: 23px 8px 0; color: #898692; text-align: center; font-size: 13px; }
+@media (max-width: 600px) { .ba-page { padding: 14px 12px 34px; }.ba-brand { padding: 0 5px 15px; }.ba-logo { font-size: 18px; }.ba-logo span { width: 36px; height: 36px; font-size: 22px; }.ba-session { font-size: 12px; }.ba-hero { min-height: 190px; padding: 24px 21px; border-radius: 22px; }.ba-hero h1 { max-width: 400px; font-size: clamp(35px, 9vw, 48px); }.ba-hero p { max-width: 390px; font-size: 14px; }.ba-ticket { flex-basis: 76px; height: 78px; border-radius: 12px; }.ba-ticket span { font-size: 12px; }.ba-ticket svg { font-size: 18px; }.ba-card { margin-top: 14px; padding: 23px 20px 20px; border-radius: 22px; }.ba-card h2 { font-size: 36px; }.ba-lead { font-size: 16px; }.ba-field { font-size: 14px; }.ba-field input, .ba-field select { min-height: 54px; font-size: 15px; }.ba-chip { min-height: 48px; padding: 9px 11px; font-size: 14px; }.ba-button { min-height: 52px; padding: 0 17px; font-size: 15px; }.ba-privacy { max-width: 58%; font-size: 12px; }.ba-prompt { min-height: 370px!important; }.ba-result-actions { flex-wrap: wrap; }.ba-result-actions .ba-button { flex: 1; }.ba-actions { gap: 8px; } }

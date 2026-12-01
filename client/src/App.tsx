@@ -24,10 +24,11 @@ export default function App() {
   }, [location]);
 
   const isCreativePage = location.pathname === "/creative-web";
+  const isBusinessAnalyzePage = location.pathname === "/business-analyze";
 
   return (
     <>
-      {!isCreativePage && (
+      {!isCreativePage && !isBusinessAnalyzePage && (
         <nav
           className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-slate-900/90 backdrop-blur-md py-4 shadow-lg" : "bg-transparent py-6"}`}
         >
@@ -73,7 +74,7 @@ export default function App() {
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
-        {mobileMenuOpen && !isCreativePage && (
+        {mobileMenuOpen && !isCreativePage && !isBusinessAnalyzePage && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -99,7 +100,7 @@ export default function App() {
       </main>
 
       {/* Hide footer on Home and Creative Web page */}
-      {location.pathname !== '/' && location.pathname !== '/creative-web' && <Footer />}
+      {location.pathname !== '/' && location.pathname !== '/creative-web' && !isBusinessAnalyzePage && <Footer />}
     </>
   );
 }
